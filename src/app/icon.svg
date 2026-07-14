@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="thefutureworks">
+  <title>thefutureworks</title>
+  <defs>
+    <linearGradient id="tfwRed" x1="16%" y1="6%" x2="92%" y2="98%">
+      <stop offset="0%" stop-color="#ff8074"></stop><stop offset="32%" stop-color="#d4241b"></stop><stop offset="100%" stop-color="#5e0c08"></stop>
+    </linearGradient>
+    <linearGradient id="tfwGold" x1="24%" y1="8%" x2="86%" y2="96%">
+      <stop offset="0%" stop-color="#c98c2e"></stop><stop offset="44%" stop-color="#7a4f14"></stop><stop offset="100%" stop-color="#231506"></stop>
+    </linearGradient>
+    <linearGradient id="tfwGreen" x1="8%" y1="10%" x2="92%" y2="96%">
+      <stop offset="0%" stop-color="#86c247"></stop><stop offset="46%" stop-color="#4d7a22"></stop><stop offset="100%" stop-color="#1d340c"></stop>
+    </linearGradient>
+    <linearGradient id="tfwIndigo" x1="20%" y1="10%" x2="92%" y2="98%">
+      <stop offset="0%" stop-color="#2b2f9c"></stop><stop offset="44%" stop-color="#120c52"></stop><stop offset="100%" stop-color="#06042a"></stop>
+    </linearGradient>
+    <radialGradient id="tfwRim" cx="36%" cy="26%" r="80%">
+      <stop offset="50%" stop-color="#000000" stop-opacity="0"></stop><stop offset="100%" stop-color="#000000" stop-opacity="0.55"></stop>
+    </radialGradient>
+    <radialGradient id="tfwSpec" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"></stop><stop offset="55%" stop-color="#ffffff" stop-opacity="0.26"></stop><stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+    </radialGradient>
+    <filter id="tfwBlurHi" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.5"></feGaussianBlur></filter>
+    <filter id="tfwBlurMd" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"></feGaussianBlur></filter>
+    <clipPath id="tfwClip"><circle cx="100" cy="100" r="88"></circle></clipPath>
+  </defs>
+
+  <ellipse cx="100" cy="186" rx="64" ry="11" fill="#141828" opacity="0.3"></ellipse>
+
+  <g clip-path="url(#tfwClip)">
+    <circle cx="100" cy="100" r="88" fill="#09080d"></circle>
+    <path fill="url(#tfwRed)" d="M108,108 Q128,52 99,12 A88,88 0 0 0 12,100 Q58,124 108,108 Z"></path>
+    <path fill="url(#tfwGold)" d="M108,108 Q128,52 99,12 A88,88 0 0 1 188,100 Q150,120 108,108 Z"></path>
+    <path fill="url(#tfwGreen)" d="M108,108 Q58,124 12,100 A88,88 0 0 0 100,188 Q118,152 108,108 Z"></path>
+    <path fill="url(#tfwIndigo)" d="M108,108 Q150,120 188,100 A88,88 0 0 1 100,188 Q118,152 108,108 Z"></path>
+    <ellipse cx="122" cy="68" rx="8" ry="27" transform="rotate(-7 122 68)" fill="#f3c258" opacity="0.8" filter="url(#tfwBlurMd)"></ellipse>
+    <ellipse cx="123" cy="138" rx="7" ry="23" transform="rotate(-5 123 138)" fill="#454fd2" opacity="0.8" filter="url(#tfwBlurMd)"></ellipse>
+    <ellipse cx="52" cy="140" rx="20" ry="11" transform="rotate(-20 52 140)" fill="#a4d65c" opacity="0.42" filter="url(#tfwBlurMd)"></ellipse>
+    <ellipse cx="69" cy="54" rx="35" ry="21" transform="rotate(-22 69 54)" fill="url(#tfwSpec)" filter="url(#tfwBlurHi)"></ellipse>
+    <ellipse cx="61" cy="47" rx="13" ry="7" transform="rotate(-22 61 47)" fill="#ffffff" opacity="0.9" filter="url(#tfwBlurHi)"></ellipse>
+    <path d="M99,12 Q128,52 108,108 Q118,152 100,188" fill="none" stroke="#08080b" stroke-width="9" stroke-linecap="round"></path>
+    <path d="M12,100 Q58,124 108,108 Q150,120 188,100" fill="none" stroke="#08080b" stroke-width="9" stroke-linecap="round"></path>
+    <path d="M99,12 Q128,52 108,108 Q118,152 100,188" fill="none" stroke="#33343a" stroke-width="1.6" stroke-linecap="round" opacity="0.55" transform="translate(-2,0)"></path>
+    <circle cx="100" cy="100" r="88" fill="url(#tfwRim)"></circle>
+  </g>
+  <circle cx="100" cy="100" r="87.5" fill="none" stroke="rgba(0,0,0,0.4)" stroke-width="1.5"></circle>
+</svg>

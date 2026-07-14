@@ -1,0 +1,350 @@
+{
+  "generatedAt": "2026-07-14T17:58:59.279Z",
+  "screenshots": [
+    {
+      "name": "homepage-1440",
+      "route": "/",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-1440.png"
+    },
+    {
+      "name": "homepage-1024",
+      "route": "/",
+      "width": 1024,
+      "height": 900,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-1024.png"
+    },
+    {
+      "name": "homepage-768",
+      "route": "/",
+      "width": 768,
+      "height": 1024,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-768.png"
+    },
+    {
+      "name": "homepage-430",
+      "route": "/",
+      "width": 430,
+      "height": 932,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-430.png"
+    },
+    {
+      "name": "homepage-390",
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-390.png"
+    },
+    {
+      "name": "homepage-360",
+      "route": "/",
+      "width": 360,
+      "height": 800,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-360.png"
+    },
+    {
+      "name": "vacancies-1440",
+      "route": "/vacancies",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/vacancies-1440.png"
+    },
+    {
+      "name": "vacancies-768",
+      "route": "/vacancies",
+      "width": 768,
+      "height": 1024,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/vacancies-768.png"
+    },
+    {
+      "name": "vacancies-390",
+      "route": "/vacancies",
+      "width": 390,
+      "height": 844,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/vacancies-390.png"
+    },
+    {
+      "name": "employers-1440",
+      "route": "/employers",
+      "width": 1440,
+      "height": 1000,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/employers-1440.png"
+    },
+    {
+      "name": "contact-390",
+      "route": "/contact",
+      "width": 390,
+      "height": 844,
+      "fullPage": true,
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/contact-390.png"
+    },
+    {
+      "name": "footer-390",
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "fullPage": false,
+      "element": "footer",
+      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/footer-390.png"
+    }
+  ],
+  "checks": [
+    {
+      "name": "homepage-1440 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1440,\"clientWidth\":1440}"
+    },
+    {
+      "name": "homepage-1024 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1024,\"clientWidth\":1024}"
+    },
+    {
+      "name": "homepage-768 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":768,\"clientWidth\":768}"
+    },
+    {
+      "name": "homepage-430 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":430,\"clientWidth\":430}"
+    },
+    {
+      "name": "homepage-390 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":390,\"clientWidth\":390}"
+    },
+    {
+      "name": "homepage-360 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":360,\"clientWidth\":360}"
+    },
+    {
+      "name": "vacancies-1440 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1440,\"clientWidth\":1440}"
+    },
+    {
+      "name": "vacancies-768 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":768,\"clientWidth\":768}"
+    },
+    {
+      "name": "vacancies-390 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":390,\"clientWidth\":390}"
+    },
+    {
+      "name": "employers-1440 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":1440,\"clientWidth\":1440}"
+    },
+    {
+      "name": "contact-390 has no horizontal overflow",
+      "pass": true,
+      "detail": "{\"scrollWidth\":390,\"clientWidth\":390}"
+    },
+    {
+      "name": "footer is not clipped at 390",
+      "pass": true,
+      "detail": "{\"x\":49,\"y\":448.75,\"height\":43.015625,\"width\":292}"
+    },
+    {
+      "name": "Coventry University proof appears in first desktop viewport",
+      "pass": true,
+      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+    },
+    {
+      "name": "REC proof appears in first desktop viewport",
+      "pass": true,
+      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+    },
+    {
+      "name": "major sections share one x-axis",
+      "pass": true,
+      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+    },
+    {
+      "name": "only one main-content orb animates",
+      "pass": true,
+      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+    },
+    {
+      "name": "legacy logo selectors are absent",
+      "pass": true,
+      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+    },
+    {
+      "name": "custom wordmark is present",
+      "pass": true,
+      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+    },
+    {
+      "name": "rainbow headline class is absent",
+      "pass": true,
+      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+    },
+    {
+      "name": "sector grid contains all nine balanced cards",
+      "pass": true,
+      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+    },
+    {
+      "name": "generated editorial images load",
+      "pass": true,
+      "detail": "[{\"complete\":true,\"naturalWidth\":950,\"src\":\"/_next/image?url=%2Fimages%2Fgenerated%2Frecruitment-consultation.webp&w=3840&q=75\"},{\"complete\":true,\"naturalWidth\":489,\"src\":\"/_next/image?url=%2Fimages%2Fgenerated%2Fcandidate-coventry.webp&w=3840&q=75\"}]"
+    },
+    {
+      "name": "testimonial next control changes the active item",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "testimonial carousel supports arrow-key navigation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile testimonial carousel shows one card",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "testimonial carousel supports swipe navigation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "/ returns successfully",
+      "pass": true,
+      "detail": "status 304"
+    },
+    {
+      "name": "/candidates returns successfully",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/employers returns successfully",
+      "pass": true,
+      "detail": "status 304"
+    },
+    {
+      "name": "/vacancies returns successfully",
+      "pass": true,
+      "detail": "status 304"
+    },
+    {
+      "name": "/jobs/cleaner-part-time-0900-1300 returns successfully",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/jobs/training-officer returns successfully",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/apply returns successfully",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/contact returns successfully",
+      "pass": true,
+      "detail": "status 304"
+    },
+    {
+      "name": "/request-staff returns successfully",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/about returns successfully",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "/design-notes returns successfully",
+      "pass": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "unknown job slug returns 404",
+      "pass": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "keyword search filters to one role",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "employment filter works",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "unknown source locations are conservatively excluded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile filter dialog opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile filter dialog applies a working filter",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "contact form reaches its explicit prototype success state",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile first viewport includes all four trust facts",
+      "pass": true,
+      "detail": "{\"count\":4,\"allInViewport\":true}"
+    },
+    {
+      "name": "mobile navigation opens accessibly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape closes mobile navigation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "focus-visible styling is present",
+      "pass": true,
+      "detail": "{\"outlineStyle\":\"solid\",\"outlineWidth\":\"3px\"}"
+    },
+    {
+      "name": "reduced-motion disables the animated orb",
+      "pass": true,
+      "detail": "{\"animationName\":\"none\",\"animationDuration\":\"0s\"}"
+    },
+    {
+      "name": "browser console has no errors",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "consoleErrors": []
+}

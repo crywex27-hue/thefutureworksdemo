@@ -1,0 +1,52 @@
+/*
+  thefutureworks prototype brand tokens
+  Source of truth for non-design implementation only.
+  These are concept tokens, not official published brand guidelines.
+*/
+:root {
+  /* Core platform identity */
+  --tfw-navy-950: #07152f;
+  --tfw-navy-900: #0b1f43;
+  --tfw-navy-800: #12315f;
+
+  /* Jobs / candidates / opportunity */
+  --tfw-green-600: #8eae12;
+  --tfw-green-500: #a8c91a;
+  --tfw-green-400: #b2d31c;
+  --tfw-green-100: #eef6cf;
+
+  /* Employers / Coventry / trust */
+  --tfw-blue-700: #2458d8;
+  --tfw-blue-600: #3461e9;
+  --tfw-blue-400: #58b4e5;
+  --tfw-blue-100: #e9f5fb;
+
+  /* Surfaces and text */
+  --tfw-white: #ffffff;
+  --tfw-off-white: #f7f8f4;
+  --tfw-surface-soft: #f2f5f7;
+  --tfw-text: #172033;
+  --tfw-text-muted: #5d6878;
+  --tfw-border: #dbe2e8;
+
+  /* Semantic mapping */
+  --tfw-action-candidate: var(--tfw-green-500);
+  --tfw-action-employer: var(--tfw-blue-700);
+  --tfw-trust: var(--tfw-blue-400);
+  --tfw-heading: var(--tfw-navy-950);
+  --tfw-page-bg: var(--tfw-off-white);
+  --tfw-card-bg: var(--tfw-white);
+  --tfw-focus: var(--tfw-blue-600);
+
+  /* Shared platform geometry */
+  --tfw-container: 1240px;
+  --tfw-gutter-desktop: 32px;
+  --tfw-gutter-tablet: 24px;
+  --tfw-gutter-mobile: 20px;
+  --tfw-section-lg: 112px;
+  --tfw-section-md: 80px;
+  --tfw-section-sm: 64px;
+  --tfw-radius-card: 24px;
+  --tfw-radius-control: 14px;
+  --tfw-shadow-card: 0 18px 50px rgba(7, 21, 47, 0.10);
+}

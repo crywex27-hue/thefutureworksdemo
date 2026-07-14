@@ -1,0 +1,260 @@
+/* =============================================================================
+   thefutureworks — Brand Orb & Logo styles
+   Prototype/concept styling for a recruitment-platform mock (NOT official brand
+   guidelines). Colours are sampled prototype values from the approved
+   "Premium polished reveal" concept.
+
+   Pure CSS + SVG. No WebGL, no Canvas, no JS animation, no remote fonts.
+   Safe to paste into app/globals.css or import as its own stylesheet.
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   1. COLOUR TOKENS  (sampled prototype colours from the approved concept)
+   ----------------------------------------------------------------------------- */
+:root {
+  /* Orb — crimson/red segment (top-left, largest) */
+  --tfw-orb-red-hi:   #ff8074;
+  --tfw-orb-red:      #d4241b;
+  --tfw-orb-red-deep: #5e0c08;
+
+  /* Orb — bronze-gold segment (top-right) */
+  --tfw-orb-gold-hi:   #c98c2e;
+  --tfw-orb-gold:      #7a4f14;
+  --tfw-orb-gold-deep: #231506;
+
+  /* Orb — green segment (bottom-left) */
+  --tfw-orb-green-hi:   #86c247;
+  --tfw-orb-green:      #4d7a22;
+  --tfw-orb-green-deep: #1d340c;
+
+  /* Orb — deep indigo/blue segment (bottom-right) */
+  --tfw-orb-indigo-hi:   #2b2f9c;
+  --tfw-orb-indigo:      #120c52;
+  --tfw-orb-indigo-deep: #06042a;
+
+  /* Orb — glossy seam-edge accent streaks */
+  --tfw-orb-gold-streak:   #f3c258;
+  --tfw-orb-indigo-streak: #454fd2;
+  --tfw-orb-green-streak:  #a4d65c;
+
+  /* Orb — structure */
+  --tfw-orb-seam:      #08080b;   /* dark curved separator seams */
+  --tfw-orb-seam-edge: #33343a;   /* subtle 3D edge highlight on seam */
+  --tfw-orb-core:      #09080d;   /* dark core shown through the seams */
+
+  /* Wordmark + slogan */
+  --tfw-word-dark:   #16181d;     /* "future" — strong dark */
+  --tfw-word-muted:  #aeb3bc;     /* "the" / "works" — light grey */
+  --tfw-jobs-green:  #4d7a22;     /* "Jobs" in slogan */
+  --tfw-slogan:      #9aa0ab;     /* slogan remainder */
+  --tfw-partner:     #10407f;     /* Coventry University partner text */
+
+  /* Typography — map this to your loaded brand font; falls back to system UI.
+     (No remote font is fetched by these styles.) */
+  --tfw-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+              Helvetica, Arial, sans-serif;
+}
+
+/* -----------------------------------------------------------------------------
+   2. ORB — sizing + structure
+   ----------------------------------------------------------------------------- */
+.tfw-orb {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+  overflow: visible;            /* allow float + contact shadow to breathe */
+}
+.tfw-orb__svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Sizes */
+.tfw-orb--sm   { width: 28px;  height: 28px;  }   /* navbar / dense UI */
+.tfw-orb--md   { width: 44px;  height: 44px;  }   /* default / inline */
+.tfw-orb--lg   { width: 72px;  height: 72px;  }   /* footer / cards */
+.tfw-orb--hero { width: 168px; height: 168px; }   /* homepage hero / showcase */
+
+/* Tone — colours stay brand-faithful; tone is a light overall finish.
+   Apply to the SVG only so the contact shadow is unaffected. */
+.tfw-orb--default .tfw-orb__svg { filter: none; }
+.tfw-orb--trust   .tfw-orb__svg { filter: saturate(1.04) contrast(1.02); }
+.tfw-orb--muted   .tfw-orb__svg { filter: saturate(0.7) opacity(0.92); }
+
+/* Floor / contact shadow */
+.tfw-orb__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -7%;
+  width: 76%;
+  height: 13%;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%,
+              rgba(20, 24, 40, 0.32), rgba(20, 24, 40, 0) 72%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+/* Seam / gloss resting state (visible when NOT animated) */
+.tfw-orb__seams { opacity: 0.96; }
+.tfw-orb__gloss { opacity: 1; }
+.tfw-orb__sweep { opacity: 0; }
+
+/* Per-segment "explode" vectors used by the assemble animation.
+   transform-box keeps each panel rotating/scaling about its own centre. */
+.tfw-seg { transform-box: fill-box; transform-origin: center; }
+.tfw-seg--tl { --dx: -15px; --dy: -12px; --dr: -4deg; }
+.tfw-seg--tr { --dx:  15px; --dy: -12px; --dr:  4deg; }
+.tfw-seg--bl { --dx: -13px; --dy:  13px; --dr:  4deg; }
+.tfw-seg--br { --dx:  15px; --dy:  13px; --dr: -4deg; }
+
+/* Hover-safe subtle polish (opt-in via .tfw-orb--interactive) */
+.tfw-orb--interactive { transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.tfw-orb--interactive:hover { transform: translateY(-2px); }
+
+/* -----------------------------------------------------------------------------
+   3. ORB — reveal animation (only when .tfw-orb--animated is present)
+   Sequence:  segments assemble -> seams lock -> gloss + sweep -> settle/float
+   ----------------------------------------------------------------------------- */
+.tfw-orb--animated .tfw-seg {
+  animation: tfw-seg-in 1300ms cubic-bezier(0.22, 1, 0.32, 1) both;
+}
+.tfw-orb--animated .tfw-seg--tr { animation-delay: 90ms; }
+.tfw-orb--animated .tfw-seg--bl { animation-delay: 180ms; }
+.tfw-orb--animated .tfw-seg--br { animation-delay: 270ms; }
+
+.tfw-orb--animated .tfw-orb__shadow { animation: tfw-fade-in 800ms 600ms both; }
+.tfw-orb--animated .tfw-orb__seams  { animation: tfw-seam-in 700ms 1000ms both; }
+.tfw-orb--animated .tfw-orb__gloss  { animation: tfw-fade-in 800ms 1150ms both; }
+.tfw-orb--animated .tfw-orb__sweep  { animation: tfw-sweep 1100ms 1250ms ease-out both; }
+.tfw-orb--animated .tfw-orb__svg    { animation: tfw-float 7s ease-in-out 1700ms infinite; }
+
+@keyframes tfw-seg-in {
+  0%   { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--dr, 0deg)) scale(0.84); }
+  55%  { opacity: 1; }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
+}
+@keyframes tfw-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tfw-seam-in { from { opacity: 0; } to { opacity: 0.96; } }
+@keyframes tfw-sweep {
+  0%   { opacity: 0;    transform: translateX(-150px); }
+  18%  { opacity: 0.7;  }
+  60%  { opacity: 0.5;  }
+  100% { opacity: 0;    transform: translateX(180px); }
+}
+@keyframes tfw-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* -----------------------------------------------------------------------------
+   4. LOGO LOCKUP — layout + wordmark/slogan reveal
+   ----------------------------------------------------------------------------- */
+.tfw-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--tfw-font);
+  color: var(--tfw-word-dark);
+}
+.tfw-logo__text   { display: flex; flex-direction: column; min-width: 0; }
+.tfw-logo__word   { line-height: 1; white-space: nowrap; font-weight: 300; letter-spacing: 0.003em; }
+.tfw-logo__word .tfw-the,
+.tfw-logo__word .tfw-works { color: var(--tfw-word-muted); }
+.tfw-logo__word .tfw-future { color: var(--tfw-word-dark); font-weight: 700; }
+.tfw-logo__slogan { color: var(--tfw-slogan); }
+.tfw-logo__slogan .tfw-jobs { color: var(--tfw-jobs-green); }
+
+.tfw-logo__partner {
+  align-self: center;
+  padding-left: 18px;
+  border-left: 1px solid rgba(16, 24, 40, 0.1);
+}
+.tfw-logo__partner-label {
+  font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #bcc1c9; margin-bottom: 3px; line-height: 1.1;
+}
+.tfw-logo__partner-name { font-size: 14px; font-weight: 700; color: var(--tfw-partner); line-height: 1.12; }
+
+/* --- Variant: navbar (compact ownership lockup) --- */
+.tfw-logo--navbar { gap: 11px; }
+.tfw-logo--navbar .tfw-orb--sm { width: 34px; height: 34px; }
+.tfw-logo--navbar .tfw-logo__word   { font-size: 22px; }
+.tfw-logo--navbar .tfw-logo__slogan { display: none; }
+.tfw-logo--navbar .tfw-logo__partner { display: none; }
+.tfw-logo__navbar-subline {
+  margin-top: 4px;
+  color: #6e7888;
+  font-size: 7.5px;
+  font-weight: 720;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* --- Variant: hero (large horizontal lockup) --- */
+.tfw-logo--hero { gap: 40px; }
+.tfw-logo--hero .tfw-logo__word   { font-size: 44px; }
+.tfw-logo--hero .tfw-logo__slogan {
+  margin-top: 13px; font-size: 14px; font-weight: 600;
+  letter-spacing: 0.17em; text-transform: uppercase;
+}
+
+/* --- Variant: footer (medium, stacked text) --- */
+.tfw-logo--footer { gap: 16px; }
+.tfw-logo--footer .tfw-logo__word   { font-size: 26px; }
+.tfw-logo--footer .tfw-logo__slogan {
+  margin-top: 8px; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .tfw-logo--hero { gap: 24px; }
+  .tfw-logo--hero .tfw-logo__word { font-size: 32px; }
+  .tfw-logo--hero .tfw-logo__partner { display: none; }
+}
+
+/* Wordmark / slogan reveal — only when the lockup is .tfw-logo--animated */
+.tfw-rv-word    { display: inline-block; }
+.tfw-logo--animated .tfw-rv-word--1 { animation: tfw-wipe 640ms 1650ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tfw-logo--animated .tfw-rv-word--2 { animation: tfw-wipe 640ms 1780ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tfw-logo--animated .tfw-rv-word--3 { animation: tfw-wipe 640ms 1910ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tfw-logo--animated .tfw-rv-slogan  { animation: tfw-fade-up 700ms 2150ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.tfw-logo--animated .tfw-rv-partner { animation: tfw-fade-in 700ms 2400ms both; }
+
+@keyframes tfw-wipe {
+  0%   { opacity: 0; transform: translateX(-15px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateX(0);     filter: blur(0); }
+}
+@keyframes tfw-fade-up {
+  0%   { opacity: 0; transform: translateY(13px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* -----------------------------------------------------------------------------
+   5. REDUCED-MOTION SAFETY — show the fully-assembled final state, no motion
+   ----------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .tfw-orb--animated .tfw-seg,
+  .tfw-orb--animated .tfw-orb__shadow,
+  .tfw-orb--animated .tfw-orb__seams,
+  .tfw-orb--animated .tfw-orb__gloss,
+  .tfw-orb--animated .tfw-orb__sweep,
+  .tfw-orb--animated .tfw-orb__svg,
+  .tfw-logo--animated .tfw-rv-word,
+  .tfw-logo--animated .tfw-rv-slogan,
+  .tfw-logo--animated .tfw-rv-partner {
+    animation: none !important;
+  }
+  .tfw-seg        { opacity: 1 !important; transform: none !important; }
+  .tfw-orb__seams { opacity: 0.96 !important; }
+  .tfw-orb__gloss { opacity: 1 !important; }
+  .tfw-orb__sweep { opacity: 0 !important; }
+  .tfw-rv-word, .tfw-rv-slogan, .tfw-rv-partner {
+    opacity: 1 !important; transform: none !important; filter: none !important;
+  }
+}

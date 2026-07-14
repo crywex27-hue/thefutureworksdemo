@@ -1,0 +1,88 @@
+.prototype-bar {
+  min-height: 28px; display: grid; place-items: center; padding: 5px 20px;
+  background: var(--tfw-navy-950); color: rgba(255, 255, 255, 0.76);
+  font-size: 0.64rem; font-weight: 650; letter-spacing: 0.08em; text-align: center; text-transform: uppercase;
+}
+.site-header {
+  position: sticky; z-index: 100; top: 0;
+  border-bottom: 1px solid rgba(7, 21, 47, 0.09);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+.nav-shell { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.site-header .tfw-logo { flex: none; }
+.nav-menu { display: flex; align-items: center; gap: 27px; margin-left: auto; }
+.nav-menu a {
+  position: relative; padding: 27px 0 25px; color: #445064;
+  font-size: 0.78rem; font-weight: 690;
+}
+.nav-menu a::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: 17px; height: 2px;
+  background: var(--tfw-green-500); transition: right 220ms var(--ease-out);
+}
+.nav-menu a:hover, .nav-menu a[aria-current="page"] { color: var(--tfw-navy-950); }
+.nav-menu a:hover::after, .nav-menu a[aria-current="page"]::after { right: 0; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.phone-link { display: inline-flex; align-items: center; gap: 8px; color: var(--tfw-blue-700); font-size: 0.76rem; font-weight: 730; }
+.nav-cta { min-height: 42px; padding-inline: 17px; font-size: 0.76rem; }
+.menu-toggle { display: none; width: 42px; height: 42px; place-items: center; border: 1px solid var(--tfw-border); border-radius: 12px; background: white; color: var(--tfw-navy-950); }
+.nav-scrim { position: fixed; z-index: 80; inset: 0; border: 0; background: rgba(7, 21, 47, 0.28); backdrop-filter: blur(2px); }
+
+.site-footer { overflow: hidden; padding-top: 76px; background: var(--tfw-navy-950); color: rgba(255, 255, 255, 0.7); }
+.footer-main { display: grid; grid-template-columns: minmax(280px, 1.5fr) repeat(3, minmax(140px, 0.62fr)); gap: 54px; padding-bottom: 60px; }
+.footer-brand { max-width: 380px; }
+.footer-brand .tfw-future { color: white !important; }
+.footer-brand .tfw-the, .footer-brand .tfw-works { color: #9ca8b8 !important; }
+.footer-brand .tfw-logo__slogan { color: #8793a5; }
+.footer-brand .tfw-jobs { color: var(--tfw-green-400) !important; }
+.footer-brand p { max-width: 350px; margin: 24px 0 18px; font-size: 0.83rem; line-height: 1.75; }
+.footer-contact { display: grid; gap: 4px; font-size: 0.8rem; font-weight: 650; }
+.footer-contact a:hover { color: white; }
+.footer-column { display: grid; align-content: start; gap: 10px; }
+.footer-column h2 { margin: 5px 0 12px; color: white; font-size: 0.8rem; font-weight: 760; letter-spacing: 0.04em; }
+.footer-column a { color: rgba(255, 255, 255, 0.62); font-size: 0.77rem; }
+.footer-column a:hover { color: var(--tfw-green-400); }
+.footer-bottom {
+  min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.65rem; line-height: 1.5;
+}
+
+@media (max-width: 1120px) {
+  .nav-menu { gap: 18px; }
+  .phone-link span { display: none; }
+  .footer-main { grid-template-columns: 1.3fr repeat(3, 0.7fr); gap: 32px; }
+}
+
+@media (max-width: 900px) {
+  .nav-shell { min-height: 70px; }
+  .nav-menu {
+    position: absolute; z-index: 110; top: calc(100% + 10px); left: var(--tfw-gutter-tablet); right: var(--tfw-gutter-tablet);
+    display: none; align-items: stretch; gap: 0; padding: 10px;
+    border: 1px solid var(--tfw-border); border-radius: 20px; background: white; box-shadow: var(--shadow-strong);
+  }
+  .nav-menu--open { display: grid; }
+  .nav-menu a { padding: 14px 15px; border-radius: 12px; font-size: 0.9rem; }
+  .nav-menu a::after { display: none; }
+  .nav-menu a[aria-current="page"] { background: var(--tfw-green-100); }
+  .menu-toggle { display: grid; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .prototype-bar { min-height: 26px; padding-inline: 12px; font-size: 0.56rem; letter-spacing: 0.06em; }
+  .nav-shell { min-height: 66px; gap: 10px; }
+  .site-header .tfw-logo--navbar .tfw-logo__word { font-size: 18px; }
+  .site-header .tfw-orb--sm { width: 30px; height: 30px; }
+  .site-header .tfw-logo--navbar { gap: 8px; }
+  .site-header .tfw-logo__navbar-subline { font-size: 6.4px; letter-spacing: 0.09em; }
+  .phone-link, .nav-cta { display: none; }
+  .nav-menu { left: var(--tfw-gutter-mobile); right: var(--tfw-gutter-mobile); }
+  .site-footer { padding-top: 60px; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 34px 24px; padding-bottom: 46px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand .tfw-logo--footer .tfw-orb--lg { width: 58px; height: 58px; }
+  .footer-brand .tfw-logo--footer .tfw-logo__word { font-size: 22px; }
+  .footer-column:last-child { grid-column: 1 / -1; }
+  .footer-bottom { min-height: 98px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 8px; padding: 20px 0; }
+}
