@@ -131,7 +131,7 @@
 .tfw-orb--animated .tfw-orb__seams  { animation: tfw-seam-in 700ms 1000ms both; }
 .tfw-orb--animated .tfw-orb__gloss  { animation: tfw-fade-in 800ms 1150ms both; }
 .tfw-orb--animated .tfw-orb__sweep  { animation: tfw-sweep 1100ms 1250ms ease-out both; }
-.tfw-orb--animated .tfw-orb__svg    { animation: tfw-float 7s ease-in-out 1700ms infinite; }
+/* One-shot only: the orb settles after its reveal (no continuous float loop). */
 
 @keyframes tfw-seg-in {
   0%   { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--dr, 0deg)) scale(0.84); }
@@ -180,21 +180,19 @@
 }
 .tfw-logo__partner-name { font-size: 14px; font-weight: 700; color: var(--tfw-partner); line-height: 1.12; }
 
-/* --- Variant: navbar (compact ownership lockup) --- */
-.tfw-logo--navbar { gap: 11px; }
-.tfw-logo--navbar .tfw-orb--sm { width: 34px; height: 34px; }
-.tfw-logo--navbar .tfw-logo__word   { font-size: 22px; }
-.tfw-logo--navbar .tfw-logo__slogan { display: none; }
-.tfw-logo--navbar .tfw-logo__partner { display: none; }
-.tfw-logo__navbar-subline {
-  margin-top: 4px;
-  color: #6e7888;
-  font-size: 7.5px;
-  font-weight: 720;
-  letter-spacing: 0.12em;
+/* --- Variant: navbar (prominent full lockup: orb + wordmark + slogan) --- */
+.tfw-logo--navbar { gap: 16px; }
+.tfw-logo--navbar .tfw-orb--sm { width: 56px; height: 56px; }
+.tfw-logo--navbar .tfw-logo__word   { font-size: 35px; }
+.tfw-logo--navbar .tfw-logo__slogan {
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 680;
+  letter-spacing: 0.16em;
   line-height: 1;
   text-transform: uppercase;
 }
+.tfw-logo--navbar .tfw-logo__partner { display: none; }
 
 /* --- Variant: hero (large horizontal lockup) --- */
 .tfw-logo--hero { gap: 40px; }

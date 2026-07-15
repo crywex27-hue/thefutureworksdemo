@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-14T17:58:59.279Z",
+  "generatedAt": "2026-07-15T12:01:01.726Z",
   "screenshots": [
     {
       "name": "homepage-1440",
       "route": "/",
       "width": 1440,
-      "height": 1000,
+      "height": 900,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-1440.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\homepage-1440.png"
     },
     {
       "name": "homepage-1024",
@@ -15,7 +15,7 @@
       "width": 1024,
       "height": 900,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-1024.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\homepage-1024.png"
     },
     {
       "name": "homepage-768",
@@ -23,7 +23,7 @@
       "width": 768,
       "height": 1024,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-768.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\homepage-768.png"
     },
     {
       "name": "homepage-430",
@@ -31,7 +31,7 @@
       "width": 430,
       "height": 932,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-430.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\homepage-430.png"
     },
     {
       "name": "homepage-390",
@@ -39,7 +39,7 @@
       "width": 390,
       "height": 844,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-390.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\homepage-390.png"
     },
     {
       "name": "homepage-360",
@@ -47,15 +47,20 @@
       "width": 360,
       "height": 800,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/homepage-360.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\homepage-360.png"
     },
     {
       "name": "vacancies-1440",
       "route": "/vacancies",
       "width": 1440,
-      "height": 1000,
+      "height": 900,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/vacancies-1440.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\vacancies-1440.png"
+    },
+    {
+      "name": "job-search-1440",
+      "element": "#open-roles",
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\job-search-1440.png"
     },
     {
       "name": "vacancies-768",
@@ -63,7 +68,7 @@
       "width": 768,
       "height": 1024,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/vacancies-768.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\vacancies-768.png"
     },
     {
       "name": "vacancies-390",
@@ -71,15 +76,15 @@
       "width": 390,
       "height": 844,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/vacancies-390.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\vacancies-390.png"
     },
     {
       "name": "employers-1440",
       "route": "/employers",
       "width": 1440,
-      "height": 1000,
+      "height": 900,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/employers-1440.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\employers-1440.png"
     },
     {
       "name": "contact-390",
@@ -87,7 +92,7 @@
       "width": 390,
       "height": 844,
       "fullPage": true,
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/contact-390.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\contact-390.png"
     },
     {
       "name": "footer-390",
@@ -96,7 +101,51 @@
       "height": 844,
       "fullPage": false,
       "element": "footer",
-      "path": "/workspace/scratch/6d6f8a4d9bdd/thefutureworks-refined-high-fidelity-prototype-corrected/qa/screenshots/footer-390.png"
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\footer-390.png"
+    },
+    {
+      "name": "hero-closeup-1440",
+      "route": "/",
+      "width": 1440,
+      "height": 900,
+      "fullPage": false,
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\hero-closeup-1440.png"
+    },
+    {
+      "name": "hero-768",
+      "route": "/",
+      "width": 768,
+      "height": 1024,
+      "fullPage": false,
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\hero-768.png"
+    },
+    {
+      "name": "hero-390",
+      "route": "/",
+      "width": 390,
+      "height": 844,
+      "fullPage": false,
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\hero-390.png"
+    },
+    {
+      "name": "home-search-1440",
+      "element": ".home-search-section",
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\home-search-1440.png"
+    },
+    {
+      "name": "two-journeys-1440",
+      "element": ".audience-section",
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\two-journeys-1440.png"
+    },
+    {
+      "name": "testimonial-1440",
+      "element": ".testimonial-section",
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\testimonial-1440.png"
+    },
+    {
+      "name": "testimonial-390",
+      "element": ".testimonial-section",
+      "path": "C:\\Users\\renev\\Projects\\thefutureworks-premium-v3\\thefutureworks-refined-high-fidelity-prototype-corrected\\qa\\screenshots\\testimonial-390.png"
     }
   ],
   "checks": [
@@ -158,47 +207,132 @@
     {
       "name": "footer is not clipped at 390",
       "pass": true,
-      "detail": "{\"x\":49,\"y\":448.75,\"height\":43.015625,\"width\":292}"
+      "detail": "{\"x\":49,\"y\":448.5625,\"height\":43.015625,\"width\":292}"
     },
     {
-      "name": "Coventry University proof appears in first desktop viewport",
+      "name": "hero headline is in the first 1440×900 viewport",
       "pass": true,
-      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
     },
     {
-      "name": "REC proof appears in first desktop viewport",
+      "name": "hero supporting copy is in the first 1440×900 viewport",
       "pass": true,
-      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
+    },
+    {
+      "name": "Find jobs and Hire staff CTAs are in the first 1440×900 viewport",
+      "pass": true,
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
+    },
+    {
+      "name": "the full-background hero is in the first 1440×900 viewport",
+      "pass": true,
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
+    },
+    {
+      "name": "the compact stable trust card renders within the first viewport",
+      "pass": true,
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
+    },
+    {
+      "name": "compact trust marks appear in or beside the hero",
+      "pass": true,
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
+    },
+    {
+      "name": "the Coventry University-owned hero eyebrow is removed",
+      "pass": true,
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
+    },
+    {
+      "name": "the prototype review bar is removed",
+      "pass": true,
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
+    },
+    {
+      "name": "the navbar ownership subline is removed from the lockup",
+      "pass": true,
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
+    },
+    {
+      "name": "navbar lockup is materially larger than the rejected baseline (≥255px wide)",
+      "pass": true,
+      "detail": "width 327.71875"
+    },
+    {
+      "name": "navbar orb is at least 44px",
+      "pass": true,
+      "detail": "orb 56"
+    },
+    {
+      "name": "navbar slogan is visible on desktop",
+      "pass": true,
+      "detail": "{\"visible\":true,\"fontSize\":11.5}"
+    },
+    {
+      "name": "dominant employer/trust surface uses the sky-blue token",
+      "pass": true,
+      "detail": "background rgb(88, 180, 229)"
     },
     {
       "name": "major sections share one x-axis",
       "pass": true,
-      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
     },
     {
       "name": "only one main-content orb animates",
       "pass": true,
-      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
+    },
+    {
+      "name": "rejected credibility/proof section is removed from the homepage",
+      "pass": true,
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
     },
     {
       "name": "legacy logo selectors are absent",
       "pass": true,
-      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
     },
     {
       "name": "custom wordmark is present",
       "pass": true,
-      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
     },
     {
       "name": "rainbow headline class is absent",
       "pass": true,
-      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
     },
     {
       "name": "sector grid contains all nine balanced cards",
       "pass": true,
-      "detail": "{\"coventryBottom\":752.015625,\"recBottom\":752.015625,\"viewportHeight\":1000,\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9}"
+      "detail": "{\"viewportHeight\":900,\"headlineBottom\":406.8125,\"introBottom\":481.6875,\"candidateCtaBottom\":557.6875,\"employerCtaBottom\":557.6875,\"heroMediaBottom\":778,\"heroCardTop\":413.140625,\"prototypeBar\":0,\"heroTrustMarks\":4,\"heroEyebrow\":0,\"navbarSubline\":0,\"logoWidth\":327.71875,\"orbHeight\":56,\"sloganVisible\":true,\"sloganFontSize\":11.5,\"employerButtonBg\":\"rgb(88, 180, 229)\",\"containerDelta\":0,\"animated\":1,\"oldLogoNodes\":0,\"rainbow\":0,\"customLogos\":2,\"sectorCards\":9,\"proofSection\":0}"
+    },
+    {
+      "name": "Coventry University and REC trust marks render inside the hero",
+      "pass": true,
+      "detail": "[\"Coventry University-owned\",\"REC member\",\"Established 2005\",\"70+ years’ collectiverecruitment experience\"]"
+    },
+    {
+      "name": "hero trust card uses stable business facts",
+      "pass": true,
+      "detail": "Trusted local recruitmentBacked locally. Built around people.University-ownedREC memberEstablished 200570+ years’ collective recruitment experience Candidate support Employer support Coventry, Warwickshire & the West Midlands"
+    },
+    {
+      "name": "homepage has no visible review or disclaimer commentary",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "homepage quick search is section two and immediately follows the hero",
+      "pass": true,
+      "detail": "{\"hero\":0,\"search\":1,\"audience\":2,\"testimonial\":3,\"services\":4,\"sectors\":6}"
+    },
+    {
+      "name": "two-journeys follows quick search and remains ahead of supporting sections",
+      "pass": true,
+      "detail": "{\"hero\":0,\"search\":1,\"audience\":2,\"testimonial\":3,\"services\":4,\"sectors\":6}"
     },
     {
       "name": "generated editorial images load",
@@ -206,24 +340,24 @@
       "detail": "[{\"complete\":true,\"naturalWidth\":950,\"src\":\"/_next/image?url=%2Fimages%2Fgenerated%2Frecruitment-consultation.webp&w=3840&q=75\"},{\"complete\":true,\"naturalWidth\":489,\"src\":\"/_next/image?url=%2Fimages%2Fgenerated%2Fcandidate-coventry.webp&w=3840&q=75\"}]"
     },
     {
-      "name": "testimonial next control changes the active item",
+      "name": "testimonial section shows one grounded case study without review labels",
+      "pass": true,
+      "detail": "{\"cards\":1,\"controls\":0,\"text\":\"People and partnershipsRecruitment is remembered through the experience.Clear communication, local knowledge and thoughtful support shape every candidate and employer conversation.Employer“Professional temporary staff were supplied at short notice, including next-day support when cover was needed again.”Serco Integrated Services case studyEmployer partnership\"}"
+    },
+    {
+      "name": "homepage advanced filters expand",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "testimonial carousel supports arrow-key navigation",
+      "name": "homepage search carries filters into vacancy results",
       "pass": true,
-      "detail": ""
+      "detail": "http://127.0.0.1:4173/vacancies?keyword=Training+Officer&location=&employment=&payBand="
     },
     {
-      "name": "mobile testimonial carousel shows one card",
+      "name": "mobile testimonial section shows one grounded card",
       "pass": true,
-      "detail": "none"
-    },
-    {
-      "name": "testimonial carousel supports swipe navigation",
-      "pass": true,
-      "detail": ""
+      "detail": "1"
     },
     {
       "name": "/ returns successfully",
@@ -243,7 +377,7 @@
     {
       "name": "/vacancies returns successfully",
       "pass": true,
-      "detail": "status 304"
+      "detail": "status 200"
     },
     {
       "name": "/jobs/cleaner-part-time-0900-1300 returns successfully",
@@ -278,7 +412,7 @@
     {
       "name": "/design-notes returns successfully",
       "pass": true,
-      "detail": "status 200"
+      "detail": "status 304"
     },
     {
       "name": "unknown job slug returns 404",
@@ -311,12 +445,12 @@
       "detail": ""
     },
     {
-      "name": "contact form reaches its explicit prototype success state",
+      "name": "contact form reaches its success state",
       "pass": true,
       "detail": ""
     },
     {
-      "name": "mobile first viewport includes all four trust facts",
+      "name": "mobile hero shows compact trust marks without overflow",
       "pass": true,
       "detail": "{\"count\":4,\"allInViewport\":true}"
     },

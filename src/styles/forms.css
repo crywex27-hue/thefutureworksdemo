@@ -9,7 +9,7 @@
   outline: 0; background: var(--tfw-off-white); color: var(--tfw-text); font-size: 0.82rem;
 }
 .prototype-form textarea { min-height: 130px; resize: vertical; }
-.prototype-form input:focus, .prototype-form select:focus, .prototype-form textarea:focus { border-color: var(--tfw-focus); box-shadow: 0 0 0 3px rgba(52, 97, 233, 0.13); }
+.prototype-form input:focus, .prototype-form select:focus, .prototype-form textarea:focus { border-color: var(--tfw-focus); box-shadow: 0 0 0 3px rgba(35, 127, 175, 0.16); }
 .form-file { padding: 14px; border: 1px dashed #aeb9c5; border-radius: 16px; background: var(--tfw-off-white); }
 .form-file input { padding: 8px !important; background: white !important; }
 .form-file small { color: var(--tfw-text-muted); font-size: 0.62rem; }

@@ -1,19 +1,14 @@
-.prototype-bar {
-  min-height: 28px; display: grid; place-items: center; padding: 5px 20px;
-  background: var(--tfw-navy-950); color: rgba(255, 255, 255, 0.76);
-  font-size: 0.64rem; font-weight: 650; letter-spacing: 0.08em; text-align: center; text-transform: uppercase;
-}
 .site-header {
   position: sticky; z-index: 100; top: 0;
   border-bottom: 1px solid rgba(7, 21, 47, 0.09);
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(18px) saturate(1.3);
 }
-.nav-shell { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.nav-shell { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .site-header .tfw-logo { flex: none; }
 .nav-menu { display: flex; align-items: center; gap: 27px; margin-left: auto; }
 .nav-menu a {
-  position: relative; padding: 27px 0 25px; color: #445064;
+  position: relative; padding: 33px 0 31px; color: #445064;
   font-size: 0.78rem; font-weight: 690;
 }
 .nav-menu a::after {
@@ -54,7 +49,10 @@
 }
 
 @media (max-width: 900px) {
-  .nav-shell { min-height: 70px; }
+  .nav-shell { min-height: 80px; }
+  .site-header .tfw-logo--navbar .tfw-orb--sm { width: 44px; height: 44px; }
+  .site-header .tfw-logo--navbar .tfw-logo__word { font-size: 27px; }
+  .site-header .tfw-logo--navbar .tfw-logo__slogan { font-size: 10px; margin-top: 4px; }
   .nav-menu {
     position: absolute; z-index: 110; top: calc(100% + 10px); left: var(--tfw-gutter-tablet); right: var(--tfw-gutter-tablet);
     display: none; align-items: stretch; gap: 0; padding: 10px;
@@ -70,12 +68,11 @@
 }
 
 @media (max-width: 600px) {
-  .prototype-bar { min-height: 26px; padding-inline: 12px; font-size: 0.56rem; letter-spacing: 0.06em; }
-  .nav-shell { min-height: 66px; gap: 10px; }
-  .site-header .tfw-logo--navbar .tfw-logo__word { font-size: 18px; }
-  .site-header .tfw-orb--sm { width: 30px; height: 30px; }
-  .site-header .tfw-logo--navbar { gap: 8px; }
-  .site-header .tfw-logo__navbar-subline { font-size: 6.4px; letter-spacing: 0.09em; }
+  .nav-shell { min-height: 72px; gap: 10px; }
+  .site-header .tfw-logo--navbar .tfw-logo__word { font-size: 25px; }
+  .site-header .tfw-logo--navbar .tfw-orb--sm { width: 42px; height: 42px; }
+  .site-header .tfw-logo--navbar { gap: 12px; }
+  .site-header .tfw-logo--navbar .tfw-logo__slogan { font-size: 9.5px; letter-spacing: 0.13em; margin-top: 3px; }
   .phone-link, .nav-cta { display: none; }
   .nav-menu { left: var(--tfw-gutter-mobile); right: var(--tfw-gutter-mobile); }
   .site-footer { padding-top: 60px; }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BrandOrb } from "@/components/brand/BrandOrb";
 import { PageHero } from "@/components/ui/PageHero";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = { title: "Design notes" };
 
@@ -9,11 +10,12 @@ const notes = [
   ["02", "Colour semantics", "Green carries candidate, job and progression actions. Blue carries employer, University and trust. Navy carries authority."],
   ["03", "Shared geometry", "All major sections use a 1240px container with 32px desktop, 24px tablet and 20px mobile gutters."],
   ["04", "Controlled type", "Headlines use solid navy or white, moderate weight and balanced line lengths. No rainbow gradients or ultra-black display type."],
-  ["05", "Motion boundary", "Only the homepage matching orb animates. Header and footer logos are static; reduced-motion removes every non-essential animation."],
+  ["05", "Motion boundary", "Only the homepage recruitment-desk orb animates. Header and footer logos are static; reduced-motion removes every non-essential animation."],
   ["06", "Content boundary", "Snapshot figures are dated, missing vacancy fields are explicit and unsupported membership, employer, testimonial or algorithm claims are absent."],
 ] as const;
 
 export default function DesignNotesPage() {
+  redirect("/");
   return (
     <>
       <PageHero eyebrow="Design and implementation notes" title={<>A premium recruitment system with <span className="text-green">evidence built in.</span></>} intro="The correction pass retains the newer concept’s architecture and cards while restoring the supplied thefutureworks identity, content boundaries and technical acceptance criteria." visual={<div className="notes-hero-visual"><BrandOrb size="hero" decorative /><div><span>Concept system</span><strong>Green + blue identity</strong><small>Human recruitment · credible proof · restrained motion</small></div></div>} />

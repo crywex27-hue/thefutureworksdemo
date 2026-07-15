@@ -32,7 +32,6 @@ export function SiteHeader() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <div className="prototype-bar">High-fidelity concept/prototype · not the official website</div>
       <header className="site-header">
         <div className="container nav-shell">
           <TheFutureWorksLogo variant="navbar" href="/" label="thefutureworks home" />

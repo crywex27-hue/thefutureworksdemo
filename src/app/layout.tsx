@@ -12,9 +12,9 @@ import "@/styles/jobs.css";
 import "@/styles/forms.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://prototype.invalid"),
-  title: { default: "thefutureworks recruitment concept", template: "%s — thefutureworks concept" },
-  description: "High-fidelity recruitment website concept for thefutureworks. Not the official website.",
+  metadataBase: new URL("https://www.thefutureworks.org.uk"),
+  title: { default: "thefutureworks recruitment", template: "%s — thefutureworks" },
+  description: "Permanent and temporary recruitment across Coventry, Warwickshire and the West Midlands.",
   robots: { index: false, follow: false },
 };
 

@@ -11,6 +11,7 @@
   --shadow-soft: 0 24px 70px -42px rgba(7, 21, 47, 0.32);
   --shadow-strong: 0 32px 80px -42px rgba(7, 21, 47, 0.52);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -23,6 +24,7 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 body:has(dialog[open]) { overflow: hidden; }
@@ -87,8 +89,8 @@ p { margin-bottom: 20px; }
 .button:hover { transform: translateY(-2px); }
 .button--candidate { background: var(--tfw-green-500); color: var(--tfw-navy-950); box-shadow: 0 14px 30px -18px rgba(142, 174, 18, 0.82); }
 .button--candidate:hover { background: var(--tfw-green-400); box-shadow: 0 20px 34px -18px rgba(142, 174, 18, 0.9); }
-.button--employer { background: var(--tfw-blue-700); color: white; box-shadow: 0 14px 30px -18px rgba(36, 88, 216, 0.78); }
-.button--employer:hover { background: var(--tfw-blue-600); }
+.button--employer { background: var(--tfw-blue-400); color: var(--tfw-navy-950); box-shadow: 0 14px 30px -18px rgba(88, 180, 229, 0.85); }
+.button--employer:hover { background: var(--tfw-blue-200); box-shadow: 0 20px 34px -18px rgba(88, 180, 229, 0.9); }
 .button--navy { background: var(--tfw-navy-950); color: white; }
 .button--white { background: white; color: var(--tfw-navy-950); border-color: rgba(255, 255, 255, 0.64); }
 .button--ghost { background: transparent; color: var(--tfw-navy-950); border-color: rgba(7, 21, 47, 0.2); }
@@ -128,6 +130,50 @@ p { margin-bottom: 20px; }
   outline-offset: 3px;
 }
 ::selection { background: var(--tfw-green-100); color: var(--tfw-navy-950); }
+
+/* -----------------------------------------------------------------------------
+   Reusable glassmorphism surfaces
+   Light, high-contrast frosted glass — never dark/muddy. Components keep their
+   own padding + border-radius; these utilities only supply the surface.
+   ----------------------------------------------------------------------------- */
+.glass-surface,
+.glass-surface--strong,
+.glass-surface--subtle {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.68));
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 24px 70px -34px rgba(7, 21, 47, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+}
+.glass-surface--strong {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.74));
+  box-shadow:
+    0 30px 80px -30px rgba(7, 21, 47, 0.54),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(22px) saturate(1.16);
+  -webkit-backdrop-filter: blur(22px) saturate(1.16);
+}
+.glass-surface--subtle {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.6));
+  box-shadow:
+    0 16px 44px -30px rgba(7, 21, 47, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px) saturate(1.1);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-surface,
+  .glass-surface--strong,
+  .glass-surface--subtle {
+    background: rgba(250, 251, 248, 0.96);
+  }
+}
+
+/* Reveal wrapper used as a grid/flex cell: stretch so the wrapped card keeps
+   its full-height sizing (prevents unequal card heights). */
+.reveal-fill { display: grid; }
 
 @media (max-width: 1024px) {
   .container { width: min(var(--tfw-container), calc(100% - (var(--tfw-gutter-tablet) * 2))); }

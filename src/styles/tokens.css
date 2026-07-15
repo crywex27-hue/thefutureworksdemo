@@ -2,6 +2,10 @@
   thefutureworks prototype brand tokens
   Source of truth for non-design implementation only.
   These are concept tokens, not official published brand guidelines.
+
+  Blue direction: Coventry/trust sky blue (#58b4e5) is the dominant visual
+  blue. #1d6f9e / #237faf are the accessible darker companions for text,
+  hover and focus. The previous electric #2458d8 has been removed.
 */
 :root {
   /* Core platform identity */
@@ -15,10 +19,11 @@
   --tfw-green-400: #b2d31c;
   --tfw-green-100: #eef6cf;
 
-  /* Employers / Coventry / trust */
-  --tfw-blue-700: #2458d8;
-  --tfw-blue-600: #3461e9;
+  /* Employers / Coventry / trust — sky blue family */
+  --tfw-blue-700: #1d6f9e;
+  --tfw-blue-600: #237faf;
   --tfw-blue-400: #58b4e5;
+  --tfw-blue-200: #a9d9f2;
   --tfw-blue-100: #e9f5fb;
 
   /* Surfaces and text */
@@ -31,8 +36,9 @@
 
   /* Semantic mapping */
   --tfw-action-candidate: var(--tfw-green-500);
-  --tfw-action-employer: var(--tfw-blue-700);
+  --tfw-action-employer: var(--tfw-blue-400);
   --tfw-trust: var(--tfw-blue-400);
+  --tfw-trust-ink: var(--tfw-blue-700);
   --tfw-heading: var(--tfw-navy-950);
   --tfw-page-bg: var(--tfw-off-white);
   --tfw-card-bg: var(--tfw-white);

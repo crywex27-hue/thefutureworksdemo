@@ -1,56 +1,40 @@
-# Design QA
+# Design QA — focused homepage correction
 
 ## Comparison target
 
-- Source visual truth: `qa/source/homepage-1440-selected.png` and `qa/source/homepage-390-selected.png`, extracted unchanged from the user-supplied refined high-fidelity ZIP.
-- Rendered implementation: `qa/screenshots/homepage-1440.png` and `qa/screenshots/homepage-390.png`.
-- Desktop viewport: 1440 × 1000, homepage, default state.
-- Mobile viewport: 390 × 844, homepage, menu closed, default state.
-- Full-view comparison: `qa/comparisons/homepage-full-side-by-side.png`.
-- Focused desktop comparison: `qa/comparisons/homepage-hero-1440-side-by-side.png`.
-- Focused mobile comparison: `qa/comparisons/homepage-mobile-top-side-by-side.png`.
+- Hero composition references: `references/hero-pass/05-desktop-1440x900.png`, `10-tablet-768.png`, and `11-mobile-390.png`
+- Search-section reference: `references/hero-pass/08-job-search-section-target.png`
+- Primary photography: `public/images/hero/thefutureworks-hero-bg.png`
+- Current implementation captures: `qa/screenshots/hero-closeup-1440.png`, `qa/screenshots/hero-768.png`, `qa/screenshots/hero-390.png`, and `qa/screenshots/home-search-1440.png`
+
+## Visual evidence
+
+- `qa/comparisons/hero-source-vs-implementation-final.png` compares the supplied source image with the rendered desktop hero.
+- `qa/comparisons/home-search-reference-vs-implementation-final.png` compares the accepted search direction with the implemented second section.
+- `qa/comparisons/hero-responsive-final.png` shows the 1440, 768, and 390 responsive states together.
+- Automated browser QA passed 66 checks and produced 20 screenshots.
+- Manual browser review covered 1440 × 900, 768 × 1024, and 390 × 844, including advanced filters, query handoff to vacancies, the mobile menu, horizontal overflow, and console errors.
 
 ## Findings
 
-- No actionable P0, P1 or P2 differences remain.
-- The selected text-led hero, green second line, human recruitment-review panel, equal-height CTAs and first-viewport trust facts remain the primary composition.
-- The larger navbar lockup and ownership subline improve brand presence without changing navigation density or forcing mobile overflow.
-- The matching panel is intentionally larger and adds role priorities plus more explicit human-review language; it retains the selected layout and avoids scores or automation claims.
-- The new statistics heading adds hierarchy while retaining the dated non-live snapshot caveat.
-- The testimonial and editorial-photography sections extend the page after the selected core structure and do not change the hero direction.
+No actionable P0, P1, or P2 visual issues remain.
 
-## Required fidelity surfaces
+### Required fidelity
 
-- Fonts and typography: bundled Manrope remains active; headline wrapping, weight and green/navy hierarchy match the selected source at both viewports. Small trust and carousel labels remain legible.
-- Spacing and layout rhythm: shared 1240 px container and section x-axis are preserved. Trust cards retain equal height. Desktop and mobile have no horizontal overflow.
-- Colours and tokens: the selected `--tfw-blue-*`, recruitment green, deep navy and off-white tokens remain centralised and consistently mapped to employer, candidate and trust roles.
-- Image quality and asset fidelity: the custom orb and supplied institutional SVGs remain source assets. Generated photography is sharp, correctly cropped and used only below the hero. Optimised WebP files and full-resolution sources are both included.
-- Copy and content: verified facts and dated metrics remain unchanged. The Serco slide is explicitly a paraphrase; unapproved candidate/employer testimonial examples are visibly labelled concept content.
-
-## Interaction and browser evidence
-
-- `npm run qa:screenshots`: 49 checks passed and 12 screenshots generated.
-- Testimonial buttons, pagination, arrow-key control and mobile swipe passed.
-- Mobile navigation, vacancy filters and contact-form prototype flow passed.
-- Generated editorial images loaded with non-zero natural dimensions.
-- No browser console, page or request errors were reported.
+- Typography: local Manrope stack; headline is 60px desktop, 48px tablet, and approximately 38px mobile, with restrained weight and balanced wrapping.
+- Layout: hero heights are approximately 680px desktop, 700px tablet, and 720px mobile; content widths are 690px, 650px, and 335px respectively.
+- Colour: deep navy, recruitment lime, trust blue, and off-white are used consistently without gradient headline text or electric SaaS blue.
+- Photography: the supplied image is the direct full-hero background using cover; people remain visible at centre-right with no blur over faces.
+- Content: the right-side card contains stable trust facts only, the trust rail stays in the first viewport, and reviewer/prototype commentary is absent from visible pages.
+- Transition: the quick job-search and current-vacancies preview follows the hero immediately, with no dead zone or duplicate credibility section.
+- Assets: supplied brand and REC marks are used; the REC mark has sufficient contrast against its navy tile.
+- Interaction and accessibility: CTA focus states, stacked mobile actions, two-column mobile trust rail, functional search parameters, keyboard-operable advanced filters, and a responsive navigation menu were verified.
 
 ## Comparison history
 
-### Iteration 1
-
-- Finding: P2 — both generated image regions appeared as empty colour panels in the full-page production screenshot.
-- Cause: below-the-fold Next Image assets had not loaded before the full-page capture.
-- Fix: the two small optimised WebP assets were marked for eager loading in the homepage editorial section.
-
-### Iteration 2
-
-- Post-fix evidence: `qa/screenshots/homepage-1440.png` and `qa/comparisons/homepage-full-side-by-side.png` show both photographs loaded and correctly cropped.
-- Earlier P2 resolved; no new P0/P1/P2 finding introduced.
-
-## Residual P3 polish
-
-- Replace clearly marked concept testimonials with approved quotations before public launch.
-- Reconfirm current REC status and mark-use permission before public launch.
+1. The changing vacancy card was replaced with stable business and support facts.
+2. Prototype labels, design notes, source commentary, and disclaimer-style copy were removed from visible pages.
+3. The missing second section was restored as a combined quick-search and current-vacancies preview.
+4. Browser inspection found the search section nested inside the audience section; it was moved to the correct sibling position and re-verified.
 
 final result: passed

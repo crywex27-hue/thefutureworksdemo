@@ -11,7 +11,7 @@
  * safe. Requires `styles/tfw-brand.css` to be loaded globally.
  *
  * Variants:
- *   "navbar"  compact lockup with orb, wordmark and ownership subline
+ *   "navbar"  prominent lockup with orb, wordmark and slogan
  *   "hero"    large horizontal lockup with slogan (+ optional partnership)
  *   "footer"  medium lockup with slogan
  */
@@ -62,7 +62,7 @@ export function TheFutureWorksLogo({
     .filter(Boolean)
     .join(" ");
 
-  const showSlogan = variant !== "navbar";
+  const showSlogan = true;
   const showPartner = variant === "hero" && showPartnership;
 
   const content = (
@@ -75,10 +75,6 @@ export function TheFutureWorksLogo({
           <span className="tfw-future tfw-rv-word tfw-rv-word--2">future</span>
           <span className="tfw-works tfw-rv-word tfw-rv-word--3">works</span>
         </span>
-
-        {variant === "navbar" ? (
-          <span className="tfw-logo__navbar-subline">Coventry University-owned</span>
-        ) : null}
 
         {showSlogan ? (
           <span className="tfw-logo__slogan tfw-rv-slogan">

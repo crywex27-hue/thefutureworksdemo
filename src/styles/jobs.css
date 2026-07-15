@@ -2,6 +2,14 @@
   min-width: 0; display: flex; flex-direction: column; padding: 28px;
   border: 1px solid var(--tfw-border); border-radius: var(--tfw-radius-card);
   background: white; box-shadow: var(--shadow-soft);
+  transition: transform 220ms var(--ease-brand), border-color 220ms ease, box-shadow 220ms var(--ease-brand);
+}
+@media (hover: hover) and (pointer: fine) {
+  .job-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(142, 174, 18, 0.5);
+    box-shadow: var(--shadow-strong);
+  }
 }
 .job-card::before { content: ""; display: block; width: 54px; height: 4px; margin: -28px 0 25px; border-radius: 0 0 999px 999px; background: var(--tfw-green-500); }
 .job-card__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
@@ -31,8 +39,9 @@
 }
 .job-search__field { display: grid; gap: 7px; min-width: 0; }
 .job-search__field > span:first-child, .advanced-controls label > span { color: var(--tfw-navy-950); font-size: 0.66rem; font-weight: 750; }
-.input-shell { min-height: 48px; display: flex; align-items: center; gap: 9px; padding: 0 13px; border: 1px solid var(--tfw-border); border-radius: var(--tfw-radius-control); background: var(--tfw-off-white); color: var(--tfw-blue-700); }
-.input-shell:focus-within { border-color: var(--tfw-focus); box-shadow: 0 0 0 3px rgba(52, 97, 233, 0.13); }
+.input-shell { min-height: 48px; display: flex; align-items: center; gap: 9px; padding: 0 13px; border: 1px solid var(--tfw-border); border-radius: var(--tfw-radius-control); background: var(--tfw-off-white); color: var(--tfw-blue-700); transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+.input-shell:hover { border-color: #c6d0d8; }
+.input-shell:focus-within { border-color: var(--tfw-focus); box-shadow: 0 0 0 3px rgba(35, 127, 175, 0.16); }
 .input-shell input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--tfw-text); font-size: 0.8rem; }
 .job-search select, .advanced-controls select {
   width: 100%; min-height: 48px; padding: 0 38px 0 13px; border: 1px solid var(--tfw-border); border-radius: var(--tfw-radius-control);
@@ -50,7 +59,7 @@
 .mobile-filter-button { display: none; min-height: 42px; align-items: center; gap: 8px; padding: 0 14px; border: 1px solid var(--tfw-border); border-radius: 12px; background: white; color: var(--tfw-navy-950); font-size: 0.74rem; font-weight: 760; }
 .mobile-filter-button span { min-width: 20px; height: 20px; display: grid; place-items: center; border-radius: 999px; background: var(--tfw-green-500); font-size: 0.61rem; }
 .active-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
-.active-filters button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid rgba(36, 88, 216, 0.2); border-radius: 999px; background: var(--tfw-blue-100); color: var(--tfw-blue-700); font-size: 0.63rem; font-weight: 720; }
+.active-filters button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 10px; border: 1px solid rgba(35, 127, 175, 0.24); border-radius: 999px; background: var(--tfw-blue-100); color: var(--tfw-blue-700); font-size: 0.63rem; font-weight: 720; }
 .active-filters button:hover { border-color: var(--tfw-blue-600); }
 
 .vacancy-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 22px; align-items: start; }

@@ -31,13 +31,12 @@ export function SiteFooter() {
         <div className="footer-column">
           <h2>Organisation</h2>
           <Link href="/about">About</Link>
-          <Link href="/design-notes">Design notes</Link>
           <a href="https://www.thefutureworks.org.uk/" target="_blank" rel="noreferrer">Official website</a>
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>Concept/prototype only · Content snapshot researched 14 July 2026.</span>
-        <span>REC status and mark use require verification before public launch.</span>
+        <span>© {new Date().getFullYear()} thefutureworks.</span>
+        <span>Coventry University-owned · REC member · Established 2005</span>
       </div>
     </footer>
   );

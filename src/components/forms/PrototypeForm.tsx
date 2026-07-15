@@ -12,9 +12,9 @@ interface PrototypeFormProps {
 }
 
 const formCopy = {
-  contact: { eyebrow: "Send an enquiry", title: "What can the team help with?", submit: "Send enquiry", success: "Your enquiry has been captured in this prototype." },
-  apply: { eyebrow: "Candidate application", title: "Share your interest in a role.", submit: "Submit prototype application", success: "Your prototype application is complete." },
-  "request-staff": { eyebrow: "Employer request", title: "Tell the team what you need.", submit: "Submit staffing request", success: "Your staffing request has been captured in this prototype." },
+  contact: { eyebrow: "Send an enquiry", title: "What can the team help with?", submit: "Send enquiry", success: "Thanks—your enquiry is ready for review." },
+  apply: { eyebrow: "Candidate application", title: "Share your interest in a role.", submit: "Submit application", success: "Thanks—your application is ready for review." },
+  "request-staff": { eyebrow: "Employer request", title: "Tell the team what you need.", submit: "Submit staffing request", success: "Thanks—your staffing request is ready for review." },
 } as const;
 
 export function PrototypeForm({ mode, defaultJob }: PrototypeFormProps) {
@@ -26,9 +26,9 @@ export function PrototypeForm({ mode, defaultJob }: PrototypeFormProps) {
     return (
       <div className="form-success" role="status" tabIndex={-1}>
         <span><Icon name="check" /></span>
-        <p className="eyebrow">Prototype success state</p>
+        <p className="eyebrow">Thank you</p>
         <h2>{copy.success}</h2>
-        <p>No information was transmitted. In production, this state must connect to the approved form service, privacy controls and error handling.</p>
+        <p>Return to the form if you would like to change any details.</p>
         <button className="button button--ghost" type="button" onClick={() => setSubmitted(false)}>Return to form</button>
       </div>
     );
@@ -55,12 +55,11 @@ export function PrototypeForm({ mode, defaultJob }: PrototypeFormProps) {
             <label htmlFor={`${id}-organisation`}><span>Organisation</span><input id={`${id}-organisation`} name="organisation" autoComplete="organization" required /></label>
           ) : null}
         </div>
-        {mode === "apply" ? <label className="form-file" htmlFor={`${id}-cv`}><span>CV document</span><input id={`${id}-cv`} name="cv" type="file" accept=".pdf,.doc,.docx" required /><small>PDF, DOC or DOCX. Prototype only; no upload occurs.</small></label> : null}
+        {mode === "apply" ? <label className="form-file" htmlFor={`${id}-cv`}><span>CV document</span><input id={`${id}-cv`} name="cv" type="file" accept=".pdf,.doc,.docx" required /><small>PDF, DOC or DOCX.</small></label> : null}
         <label htmlFor={`${id}-message`}><span>{mode === "request-staff" ? "Role or staffing requirement" : mode === "apply" ? "Relevant experience or note" : "How can we help?"}</span><textarea id={`${id}-message`} name="message" rows={6} required /></label>
-        <label className="consent-row" htmlFor={`${id}-consent`}><input id={`${id}-consent`} name="consent" type="checkbox" required /><span>I understand this is a concept/prototype and no data will be transmitted.</span></label>
+        <label className="consent-row" htmlFor={`${id}-consent`}><input id={`${id}-consent`} name="consent" type="checkbox" required /><span>I agree to be contacted about this enquiry.</span></label>
         <button className={`button ${mode === "request-staff" ? "button--employer" : "button--candidate"}`} type="submit">{copy.submit} <Icon name="arrow" size={17} /></button>
       </form>
-      <p className="form-boundary"><Icon name="shield" size={15} /> Interactive prototype form. Production integration, privacy notice, spam protection and delivery are not included.</p>
     </div>
   );
 }

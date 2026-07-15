@@ -21,7 +21,7 @@ export default function ContactPage() {
       <section className="section">
         <div className="container contact-layout">
           <aside className="contact-details">
-            <p className="eyebrow eyebrow--green">Contact details</p><h2>Speak to the Coventry team.</h2><p className="lede">Use the published contact details below.</p>
+            <p className="eyebrow eyebrow--green">Contact details</p><h2>Speak to the Coventry team.</h2><p className="lede">Call, email or send an enquiry.</p>
             <div className="contact-method"><span><Icon name="phone" /></span><div><strong>Phone</strong><a href={`tel:${BUSINESS_FACTS.contact.phoneHref}`}>{BUSINESS_FACTS.contact.phoneDisplay}</a></div></div>
             <div className="contact-method"><span><Icon name="mail" /></span><div><strong>Email</strong><a href={`mailto:${BUSINESS_FACTS.contact.email}`}>{BUSINESS_FACTS.contact.email}</a></div></div>
             <div className="contact-method"><span><Icon name="map" /></span><div><strong>Address</strong><address>{BUSINESS_FACTS.contact.address}</address></div></div>
@@ -29,7 +29,7 @@ export default function ContactPage() {
           <PrototypeForm mode="contact" />
         </div>
       </section>
-      <section className="section route-choice-section"><div className="container"><div className="section-heading section-heading--split"><div><p className="eyebrow">Choose your next step</p><h2>Candidate or employer?</h2></div><p className="lede">Distinct routes, one recognisable local recruitment team.</p></div><div className="audience-grid"><article className="audience-card audience-card--candidate"><span className="card-icon"><Icon name="users" /></span><p className="card-label">Candidates</p><h3>Register your interest.</h3><p>Browse verified vacancy snapshots or send a general enquiry.</p><Link href="/vacancies">View vacancies <Icon name="arrow" size={17} /></Link></article><article className="audience-card audience-card--employer"><span className="card-icon"><Icon name="building" /></span><p className="card-label">Employers</p><h3>Discuss a requirement.</h3><p>Tell the recruitment team about a permanent or temporary staffing need.</p><Link href="/request-staff">Request staff <Icon name="arrow" size={17} /></Link></article></div></div></section>
+      <section className="section route-choice-section"><div className="container"><div className="section-heading section-heading--split"><div><p className="eyebrow">Choose your next step</p><h2>Candidate or employer?</h2></div><p className="lede">Distinct routes, one recognisable local recruitment team.</p></div><div className="audience-grid"><article className="audience-card audience-card--candidate"><span className="card-icon"><Icon name="users" /></span><p className="card-label">Candidates</p><h3>Register your interest.</h3><p>Browse current vacancies or send a general enquiry.</p><Link href="/vacancies">View vacancies <Icon name="arrow" size={17} /></Link></article><article className="audience-card audience-card--employer"><span className="card-icon"><Icon name="building" /></span><p className="card-label">Employers</p><h3>Discuss a requirement.</h3><p>Tell the recruitment team about a permanent or temporary staffing need.</p><Link href="/request-staff">Request staff <Icon name="arrow" size={17} /></Link></article></div></div></section>
     </>
   );
 }
