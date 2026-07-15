@@ -1,25 +1,79 @@
-import Image from "next/image";
-import { BrandOrb } from "@/components/brand/BrandOrb";
 import { Icon } from "@/components/ui/Icon";
-
+const candidateBenefits = [
+  "Explore suitable local roles",
+  "Apply with clear, human support",
+];
+const employerBenefits = [
+  "Share the vacancy requirement",
+  "Reach relevant regional candidates",
+];
+function SupportPath({
+  audience,
+  icon,
+  items,
+  tone,
+}: {
+  audience: string;
+  icon: "users" | "building";
+  items: string[];
+  tone: "candidate" | "employer";
+}) {
+  return (
+    <section
+      className={`hero-support-card__path hero-support-card__path--${tone}`}
+    >
+      <h3>
+        <Icon name={icon} size={15} />
+        {audience}
+      </h3>
+      <ul>
+        {items.map((item) => (
+          <li key={item}>
+            <span
+              className="hero-support-card__marker"
+              aria-hidden="true"
+            />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 export function HeroShowcase() {
   return (
-    <aside className="hero-trust-card glass-surface--strong" aria-label="Local recruitment credentials">
-      <div className="hero-trust-card__accent" aria-hidden="true" />
-      <div className="hero-trust-card__head">
-        <BrandOrb size="md" animated decorative />
-        <div>
-          <span className="hero-trust-card__kicker">Trusted local recruitment</span>
-          <h2>Backed locally. Built around people.</h2>
-        </div>
+    <aside
+      className="hero-support-card glass-surface--strong"
+      aria-label="Candidate and employer support"
+    >
+      <div
+        className="hero-support-card__accent"
+        aria-hidden="true"
+      />
+      <p className="hero-support-card__kicker">
+        Recruitment that works both ways
+      </p>
+      <h2>
+        Local support for candidates and employers.
+      </h2>
+      <div className="hero-support-card__paths">
+        <SupportPath
+          audience="For candidates"
+          icon="users"
+          items={candidateBenefits}
+          tone="candidate"
+        />
+        <SupportPath
+          audience="For employers"
+          icon="building"
+          items={employerBenefits}
+          tone="employer"
+        />
       </div>
-      <div className="hero-trust-card__credentials">
-        <span className="hero-trust-card__credential"><Image src="/assets/coventry-university.svg" alt="Coventry University" width={86} height={28} priority /><strong>University-owned</strong></span>
-        <span className="hero-trust-card__credential hero-trust-card__credential--rec"><Image src="/assets/rec-member.svg" alt="REC member" width={42} height={42} priority /><strong>REC member</strong></span>
-      </div>
-      <p className="hero-trust-card__experience"><strong>Established 2005</strong><span>70+ years’ collective recruitment experience</span></p>
-      <div className="hero-trust-card__support"><span><Icon name="users" size={16} /> Candidate support</span><span><Icon name="building" size={16} /> Employer support</span></div>
-      <p className="hero-trust-card__region"><Icon name="map" size={16} /> Coventry, Warwickshire &amp; the West Midlands</p>
+      <p className="hero-support-card__region">
+        <Icon name="map" size={14} />
+        Coventry, Warwickshire and the West Midlands
+      </p>
     </aside>
   );
 }

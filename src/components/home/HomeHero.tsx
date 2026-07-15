@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { HeroShowcase } from "./HeroShowcase";
-
 export function HomeHero() {
   return (
     <section className="home-hero">
@@ -19,25 +18,29 @@ export function HomeHero() {
             <Link className="button button--candidate" href="/vacancies">Find jobs <Icon name="arrow" size={17} /></Link>
             <Link className="button button--employer" href="/request-staff">Hire staff <Icon name="arrow" size={17} /></Link>
           </div>
-          <div className="hero-trust glass-surface--subtle" aria-label="Trust and experience">
-            <span className="hero-trust__item hero-trust__item--university">
-              <Image src="/assets/coventry-university.svg" alt="" width={72} height={24} priority />
-              <strong>Coventry University-owned</strong>
-            </span>
-            <span className="hero-trust__item hero-trust__item--rec">
-              <Image src="/assets/rec-member.svg" alt="" width={25} height={25} priority />
-              <strong>REC member</strong>
-            </span>
-            <span className="hero-trust__item">
+
+          <div className="hero-trust" aria-label="Institutional trust and recruitment experience">
+            <div className="hero-trust__org">
+              <Image src="/assets/coventry-university.svg" alt="Coventry University" width={93} height={26} priority />
+              <span>Owned by<br />Coventry University</span>
+            </div>
+
+            <div className="hero-trust__membership">
+              <span className="hero-trust__rec-chip">
+                <Image src="/assets/rec-member.svg" alt="REC" width={36} height={18} priority />
+              </span>
+              <span>REC member</span>
+            </div>
+
+            <div className="hero-trust__experience">
               <strong>Established 2005</strong>
-            </span>
-            <span className="hero-trust__item hero-trust__item--experience">
-              <strong>70+ years’ collective<br />recruitment experience</strong>
-            </span>
+              <span>70+ years’ collective recruitment experience</span>
+            </div>
           </div>
         </div>
+
         <HeroShowcase />
       </div>
-    </section>
+</section>
   );
 }

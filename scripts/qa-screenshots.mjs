@@ -132,9 +132,9 @@ try {
       candidateCtaBottom: bottom(".home-hero .button--candidate"),
       employerCtaBottom: bottom(".home-hero .button--employer"),
       heroMediaBottom: bottom(".home-hero"),
-      heroCardTop: document.querySelector(".hero-trust-card")?.getBoundingClientRect().top ?? null,
+      heroCardTop: document.querySelector(".hero-support-card")?.getBoundingClientRect().top ?? null,
       prototypeBar: document.querySelectorAll(".prototype-bar").length,
-      heroTrustMarks: document.querySelectorAll(".hero-trust__item").length,
+      heroTrustMarks: document.querySelectorAll(".hero-trust > *").length,
       heroEyebrow: document.querySelectorAll(".home-hero .eyebrow").length,
       navbarSubline: document.querySelectorAll(".site-header .tfw-logo__navbar-subline").length,
       logoWidth: logo?.width ?? 0,
@@ -156,8 +156,8 @@ try {
   record("hero supporting copy is in the first 1440×900 viewport", inView(firstViewport.introBottom), JSON.stringify(firstViewport));
   record("Find jobs and Hire staff CTAs are in the first 1440×900 viewport", inView(firstViewport.candidateCtaBottom) && inView(firstViewport.employerCtaBottom), JSON.stringify(firstViewport));
   record("the full-background hero is in the first 1440×900 viewport", inView(firstViewport.heroMediaBottom), JSON.stringify(firstViewport));
-  record("the compact stable trust card renders within the first viewport", firstViewport.heroCardTop !== null && firstViewport.heroCardTop <= firstViewport.viewportHeight, JSON.stringify(firstViewport));
-  record("compact trust marks appear in or beside the hero", firstViewport.heroTrustMarks >= 2, JSON.stringify(firstViewport));
+  record("the recruitment support card renders within the first viewport", firstViewport.heroCardTop !== null && firstViewport.heroCardTop <= firstViewport.viewportHeight, JSON.stringify(firstViewport));
+  record("the three-part institutional trust bar renders in the hero", firstViewport.heroTrustMarks === 3, JSON.stringify(firstViewport));
   record("the Coventry University-owned hero eyebrow is removed", firstViewport.heroEyebrow === 0, JSON.stringify(firstViewport));
   record("the prototype review bar is removed", firstViewport.prototypeBar === 0, JSON.stringify(firstViewport));
   record("the navbar ownership subline is removed from the lockup", firstViewport.navbarSubline === 0, JSON.stringify(firstViewport));
@@ -166,18 +166,18 @@ try {
   record("navbar slogan is visible on desktop", firstViewport.sloganVisible && firstViewport.sloganFontSize >= 10, JSON.stringify({ visible: firstViewport.sloganVisible, fontSize: firstViewport.sloganFontSize }));
   record("dominant employer/trust surface uses the sky-blue token", firstViewport.employerButtonBg === "rgb(88, 180, 229)", `background ${firstViewport.employerButtonBg}`);
   record("major sections share one x-axis", firstViewport.containerDelta <= 1, JSON.stringify(firstViewport));
-  record("only one main-content orb animates", firstViewport.animated === 1, JSON.stringify(firstViewport));
+  record("the redesigned hero contains no decorative animated orb", firstViewport.animated === 0, JSON.stringify(firstViewport));
   record("rejected credibility/proof section is removed from the homepage", firstViewport.proofSection === 0, JSON.stringify(firstViewport));
   record("legacy logo selectors are absent", firstViewport.oldLogoNodes === 0, JSON.stringify(firstViewport));
   record("custom wordmark is present", firstViewport.customLogos >= 2, JSON.stringify(firstViewport));
   record("rainbow headline class is absent", firstViewport.rainbow === 0, JSON.stringify(firstViewport));
   record("sector grid contains all nine balanced cards", firstViewport.sectorCards === 9, JSON.stringify(firstViewport));
 
-  const heroTrustMarks = await page.$$eval(".hero-trust__item", (items) => items.map((item) => item.textContent?.trim()));
-  record("Coventry University and REC trust marks render inside the hero", heroTrustMarks.some((text) => text?.includes("Coventry University-owned")) && heroTrustMarks.some((text) => text?.includes("REC member")), JSON.stringify(heroTrustMarks));
+  const heroTrustMarks = await page.$$eval(".hero-trust > *", (items) => items.map((item) => item.textContent?.replace(/\s+/g, " ").trim()));
+  record("institutional ownership, REC membership and experience render once in the hero", heroTrustMarks.some((text) => text?.includes("Coventry University")) && heroTrustMarks.some((text) => text?.includes("REC member")) && heroTrustMarks.some((text) => text?.includes("Established 2005") && text?.includes("70+ years")), JSON.stringify(heroTrustMarks));
 
-  const trustCardText = await page.$eval(".hero-trust-card", (node) => node.textContent || "");
-  record("hero trust card uses stable business facts", ["University-owned", "REC member", "Established 2005", "70+ years", "Candidate support", "Employer support", "Coventry, Warwickshire & the West Midlands"].every((fact) => trustCardText.includes(fact)), trustCardText);
+  const trustCardText = await page.$eval(".hero-support-card", (node) => node.textContent || "");
+  record("hero support card uses the approved candidate and employer service story", ["Recruitment that works both ways", "Local support for candidates and employers", "Explore suitable local roles", "Apply with clear, human support", "Share the vacancy requirement", "Reach relevant regional candidates", "Coventry, Warwickshire and the West Midlands"].every((fact) => trustCardText.includes(fact)), trustCardText);
   const visibleHomepageText = await page.$eval("main", (node) => node.innerText);
   record("homepage has no visible review or disclaimer commentary", !/(prototype|concept content|published evidence|verification required|snapshot|newer concept|bounded service)/i.test(visibleHomepageText), visibleHomepageText.match(/prototype|concept content|published evidence|verification required|snapshot|newer concept|bounded service/gi)?.join(", ") || "clean");
 
@@ -279,8 +279,8 @@ try {
   record("contact form reaches its success state", Boolean(await page.$(".form-success")));
 
   await open("/", { width: 390, height: 844 });
-  const mobileTrust = await page.$$eval(".hero-trust__item", (nodes) => ({ count: nodes.length, allInViewport: nodes.every((node) => node.getBoundingClientRect().left >= 0 && node.getBoundingClientRect().right <= innerWidth) }));
-  record("mobile hero shows compact trust marks without overflow", mobileTrust.count >= 2 && mobileTrust.allInViewport, JSON.stringify(mobileTrust));
+  const mobileTrust = await page.$$eval(".hero-trust > *", (nodes) => ({ count: nodes.length, allInViewport: nodes.every((node) => node.getBoundingClientRect().left >= 0 && node.getBoundingClientRect().right <= innerWidth) }));
+  record("mobile hero shows all three trust blocks without overflow", mobileTrust.count === 3 && mobileTrust.allInViewport, JSON.stringify(mobileTrust));
   await page.click(".menu-toggle");
   record("mobile navigation opens accessibly", await page.$eval(".menu-toggle", (node) => node.getAttribute("aria-expanded") === "true"));
   await page.keyboard.press("Escape");
@@ -292,8 +292,8 @@ try {
 
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle0" });
-  const motion = await page.$eval(".hero-trust-card .tfw-orb__svg", (node) => ({ animationName: getComputedStyle(node).animationName, animationDuration: getComputedStyle(node).animationDuration }));
-  record("reduced-motion disables the animated orb", motion.animationName === "none" || motion.animationDuration === "0s", JSON.stringify(motion));
+  const motion = await page.$eval(".hero-support-card", (node) => ({ animationName: getComputedStyle(node).animationName, animationDuration: getComputedStyle(node).animationDuration }));
+  record("reduced-motion reduces the hero card entrance animation", motion.animationName === "none" || parseFloat(motion.animationDuration) <= 0.001, JSON.stringify(motion));
 
   record("browser console has no errors", report.consoleErrors.length === 0, JSON.stringify(report.consoleErrors));
   await writeFile(path.join(outDir, "qa-report.json"), `${JSON.stringify(report, null, 2)}\n`);
