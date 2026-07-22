@@ -119,65 +119,77 @@ try {
   await open("/", { width: 1440, height: 900 });
   const firstViewport = await page.evaluate(() => {
     const bottom = (selector) => document.querySelector(selector)?.getBoundingClientRect().bottom ?? null;
+    const top = (selector) => document.querySelector(selector)?.getBoundingClientRect().top ?? null;
     const logo = document.querySelector(".site-header .tfw-logo")?.getBoundingClientRect();
     const orb = document.querySelector(".site-header .tfw-orb")?.getBoundingClientRect();
     const slogan = document.querySelector(".site-header .tfw-logo__slogan");
     const sloganStyle = slogan ? getComputedStyle(slogan) : null;
-    const employerButton = document.querySelector(".home-hero .button--employer");
+    const activeTab = document.querySelector('.audience-switcher__tab[data-active="true"]');
     const containers = [...document.querySelectorAll("main section .container")].map((node) => node.getBoundingClientRect().left);
     return {
       viewportHeight: innerHeight,
-      headlineBottom: bottom(".home-hero h1"),
-      introBottom: bottom(".hero-intro"),
-      candidateCtaBottom: bottom(".home-hero .button--candidate"),
-      employerCtaBottom: bottom(".home-hero .button--employer"),
+      headlineBottom: bottom(".audience-hero h1"),
+      introCount: document.querySelectorAll(".audience-hero__intro").length,
+      tablistBottom: bottom(".audience-switcher__tabs"),
+      benefitsBottom: bottom(".audience-switcher__benefits"),
+      primaryCtaBottom: bottom(".audience-switcher__primary"),
       heroMediaBottom: bottom(".home-hero"),
-      heroCardTop: document.querySelector(".hero-trust-card")?.getBoundingClientRect().top ?? null,
+      heroContentTop: top(".audience-hero__content"),
       prototypeBar: document.querySelectorAll(".prototype-bar").length,
-      heroTrustMarks: document.querySelectorAll(".hero-trust__item").length,
-      heroEyebrow: document.querySelectorAll(".home-hero .eyebrow").length,
+      heroTrustMarks: document.querySelectorAll(".audience-hero__trust-item").length,
+      heroEyebrow: document.querySelectorAll(".audience-hero__eyebrow").length,
       navbarSubline: document.querySelectorAll(".site-header .tfw-logo__navbar-subline").length,
       logoWidth: logo?.width ?? 0,
       orbHeight: orb?.height ?? 0,
       sloganVisible: Boolean(sloganStyle && sloganStyle.display !== "none" && sloganStyle.visibility !== "hidden"),
       sloganFontSize: sloganStyle ? parseFloat(sloganStyle.fontSize) : 0,
-      employerButtonBg: employerButton ? getComputedStyle(employerButton).backgroundColor : null,
-      containerDelta: Math.max(...containers) - Math.min(...containers),
-      animated: document.querySelectorAll("main .tfw-orb--animated").length,
+      activeAudience: activeTab?.textContent?.trim() ?? null,
+      containerDelta: containers.length > 1 ? Math.max(...containers) - Math.min(...containers) : 0,
       oldLogoNodes: document.querySelectorAll(".brand-orb, .brand-wordmark, img[src*='old-logo'], img[src*='live-site']").length,
       rainbow: document.querySelectorAll(".gradient-text").length,
       customLogos: document.querySelectorAll(".tfw-logo").length,
       sectorCards: document.querySelectorAll(".sector-card").length,
       proofSection: document.querySelectorAll(".proof-section").length,
+      audienceTabs: document.querySelectorAll(".audience-switcher__tab").length,
+      homeHeader: document.querySelectorAll(".site-header--home").length,
     };
   });
   const inView = (value) => value !== null && value <= firstViewport.viewportHeight;
   record("hero headline is in the first 1440×900 viewport", inView(firstViewport.headlineBottom), JSON.stringify(firstViewport));
-  record("hero supporting copy is in the first 1440×900 viewport", inView(firstViewport.introBottom), JSON.stringify(firstViewport));
-  record("Find jobs and Hire staff CTAs are in the first 1440×900 viewport", inView(firstViewport.candidateCtaBottom) && inView(firstViewport.employerCtaBottom), JSON.stringify(firstViewport));
-  record("the full-background hero is in the first 1440×900 viewport", inView(firstViewport.heroMediaBottom), JSON.stringify(firstViewport));
-  record("the compact stable trust card renders within the first viewport", firstViewport.heroCardTop !== null && firstViewport.heroCardTop <= firstViewport.viewportHeight, JSON.stringify(firstViewport));
-  record("compact trust marks appear in or beside the hero", firstViewport.heroTrustMarks >= 2, JSON.stringify(firstViewport));
-  record("the Coventry University-owned hero eyebrow is removed", firstViewport.heroEyebrow === 0, JSON.stringify(firstViewport));
+  record("removed hero supporting sentence does not render", firstViewport.introCount === 0, JSON.stringify(firstViewport));
+  record("audience selector, benefits and primary CTA are in the first viewport", inView(firstViewport.tablistBottom) && inView(firstViewport.benefitsBottom) && inView(firstViewport.primaryCtaBottom), JSON.stringify(firstViewport));
+  record("the full-background hero fills the first 1440×900 viewport", firstViewport.heroMediaBottom !== null && firstViewport.heroMediaBottom >= firstViewport.viewportHeight - 2, JSON.stringify(firstViewport));
+  record("hero content starts below the overlaid homepage navigation", firstViewport.heroContentTop !== null && firstViewport.heroContentTop >= 115, JSON.stringify(firstViewport));
+  record("candidate and employer tabs render with candidates active by default", firstViewport.audienceTabs === 2 && firstViewport.activeAudience?.includes("candidates"), JSON.stringify(firstViewport));
+  record("three compact trust marks appear inside the hero", firstViewport.heroTrustMarks === 3, JSON.stringify(firstViewport));
+  record("the top credibility row replaces the regional eyebrow", firstViewport.heroEyebrow === 0, JSON.stringify(firstViewport));
+  record("the homepage header uses the dark overlaid variant", firstViewport.homeHeader === 1, JSON.stringify(firstViewport));
   record("the prototype review bar is removed", firstViewport.prototypeBar === 0, JSON.stringify(firstViewport));
   record("the navbar ownership subline is removed from the lockup", firstViewport.navbarSubline === 0, JSON.stringify(firstViewport));
   record("navbar lockup is materially larger than the rejected baseline (≥255px wide)", firstViewport.logoWidth >= 255, `width ${firstViewport.logoWidth}`);
   record("navbar orb is at least 44px", firstViewport.orbHeight >= 44, `orb ${firstViewport.orbHeight}`);
   record("navbar slogan is visible on desktop", firstViewport.sloganVisible && firstViewport.sloganFontSize >= 10, JSON.stringify({ visible: firstViewport.sloganVisible, fontSize: firstViewport.sloganFontSize }));
-  record("dominant employer/trust surface uses the sky-blue token", firstViewport.employerButtonBg === "rgb(88, 180, 229)", `background ${firstViewport.employerButtonBg}`);
   record("major sections share one x-axis", firstViewport.containerDelta <= 1, JSON.stringify(firstViewport));
-  record("only one main-content orb animates", firstViewport.animated === 1, JSON.stringify(firstViewport));
   record("rejected credibility/proof section is removed from the homepage", firstViewport.proofSection === 0, JSON.stringify(firstViewport));
   record("legacy logo selectors are absent", firstViewport.oldLogoNodes === 0, JSON.stringify(firstViewport));
   record("custom wordmark is present", firstViewport.customLogos >= 2, JSON.stringify(firstViewport));
   record("rainbow headline class is absent", firstViewport.rainbow === 0, JSON.stringify(firstViewport));
   record("sector grid contains all nine balanced cards", firstViewport.sectorCards === 9, JSON.stringify(firstViewport));
 
-  const heroTrustMarks = await page.$$eval(".hero-trust__item", (items) => items.map((item) => item.textContent?.trim()));
-  record("Coventry University and REC trust marks render inside the hero", heroTrustMarks.some((text) => text?.includes("Coventry University-owned")) && heroTrustMarks.some((text) => text?.includes("REC member")), JSON.stringify(heroTrustMarks));
+  const heroTrustMarks = await page.$$eval(".audience-hero__trust-item", (items) => items.map((item) => item.textContent?.trim()));
+  record("Coventry University, REC and established-date trust marks render inside the hero", heroTrustMarks.some((text) => text?.includes("Coventry University")) && heroTrustMarks.some((text) => text?.includes("REC member")) && heroTrustMarks.some((text) => text?.includes("Established 2005")), JSON.stringify(heroTrustMarks));
 
-  const trustCardText = await page.$eval(".hero-trust-card", (node) => node.textContent || "");
-  record("hero trust card uses stable business facts", ["University-owned", "REC member", "Established 2005", "70+ years", "Candidate support", "Employer support", "Coventry, Warwickshire & the West Midlands"].every((fact) => trustCardText.includes(fact)), trustCardText);
+  const candidateHeroText = await page.$eval(".audience-switcher__panel", (node) => node.textContent || "");
+  record("candidate hero uses bounded, stable service wording", ["Browse current local opportunities", "Clear guidance from a local recruitment team", "Permanent and temporary roles across the region"].every((fact) => candidateHeroText.includes(fact)), candidateHeroText);
+
+  await page.click('#audience-tab-employers');
+  const employerState = await page.evaluate(() => ({
+    active: document.querySelector('#audience-tab-employers')?.getAttribute('aria-selected'),
+    text: document.querySelector('.audience-switcher__panel')?.textContent || '',
+    primaryHref: document.querySelector('.audience-switcher__primary')?.getAttribute('href'),
+  }));
+  record("employer audience state changes content and CTA accessibly", employerState.active === "true" && employerState.text.includes("Share your vacancy requirement") && employerState.primaryHref === "/request-staff", JSON.stringify(employerState));
+  await page.click('#audience-tab-candidates');
   const visibleHomepageText = await page.$eval("main", (node) => node.innerText);
   record("homepage has no visible review or disclaimer commentary", !/(prototype|concept content|published evidence|verification required|snapshot|newer concept|bounded service)/i.test(visibleHomepageText), visibleHomepageText.match(/prototype|concept content|published evidence|verification required|snapshot|newer concept|bounded service/gi)?.join(", ") || "clean");
 
@@ -279,8 +291,8 @@ try {
   record("contact form reaches its success state", Boolean(await page.$(".form-success")));
 
   await open("/", { width: 390, height: 844 });
-  const mobileTrust = await page.$$eval(".hero-trust__item", (nodes) => ({ count: nodes.length, allInViewport: nodes.every((node) => node.getBoundingClientRect().left >= 0 && node.getBoundingClientRect().right <= innerWidth) }));
-  record("mobile hero shows compact trust marks without overflow", mobileTrust.count >= 2 && mobileTrust.allInViewport, JSON.stringify(mobileTrust));
+  const mobileTrust = await page.$$eval(".audience-hero__trust-item", (nodes) => ({ count: nodes.length, allInViewport: nodes.every((node) => node.getBoundingClientRect().left >= 0 && node.getBoundingClientRect().right <= innerWidth) }));
+  record("mobile hero shows compact trust marks without overflow", mobileTrust.count === 3 && mobileTrust.allInViewport, JSON.stringify(mobileTrust));
   await page.click(".menu-toggle");
   record("mobile navigation opens accessibly", await page.$eval(".menu-toggle", (node) => node.getAttribute("aria-expanded") === "true"));
   await page.keyboard.press("Escape");
@@ -292,8 +304,8 @@ try {
 
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle0" });
-  const motion = await page.$eval(".hero-trust-card .tfw-orb__svg", (node) => ({ animationName: getComputedStyle(node).animationName, animationDuration: getComputedStyle(node).animationDuration }));
-  record("reduced-motion disables the animated orb", motion.animationName === "none" || motion.animationDuration === "0s", JSON.stringify(motion));
+  const motion = await page.$eval(".audience-switcher__tab", (node) => ({ transitionDuration: getComputedStyle(node).transitionDuration }));
+  record("reduced-motion removes hero interaction transitions", motion.transitionDuration.split(",").every((duration) => duration.trim() === "0s"), JSON.stringify(motion));
 
   record("browser console has no errors", report.consoleErrors.length === 0, JSON.stringify(report.consoleErrors));
   await writeFile(path.join(outDir, "qa-report.json"), `${JSON.stringify(report, null, 2)}\n`);
